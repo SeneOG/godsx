@@ -1,5 +1,7 @@
 # GODSX
 
+![GODSX data structures and algorithms illustration](src/image.jpeg)
+
 GODSX is a modular, generic data structures and algorithms library for Go. It
 is being developed incrementally; only the completed packages listed below are
 advertised as implemented.
@@ -60,6 +62,10 @@ fmt.Println(job, ok)
 
 See the [`linear` package documentation](https://pkg.go.dev/github.com/SeneOG/godsx/linear)
 for the complete API and runnable examples.
+
+The static, framework-free project documentation site is in [`docs/`](./docs).
+To preview it locally from the repository root, run `python -m http.server 8000`
+and open [http://localhost:8000/docs/](http://localhost:8000/docs/).
 
 ## Complexity
 
