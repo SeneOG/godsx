@@ -1,21 +1,16 @@
-<div align="center">
-  <h1>GODSX</h1>
-  <p><strong>Thoughtful data structures for Go.</strong></p>
-  <p>Generic, dependency-free building blocks with clear APIs and practical defaults.</p>
-  <p>
-    <img src="src/image.jpeg" alt="Gopher exploring data structures and algorithms" width="900">
-  </p>
-  <p>
-    <img src="https://img.shields.io/badge/Go-1.21%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.21 or newer">
-    <img src="https://img.shields.io/badge/Dependencies-stdlib%20only-00A29C" alt="Standard library only">
-    <img src="https://img.shields.io/badge/License-Apache%202.0-00758D" alt="Apache License 2.0">
-  </p>
-  <p>
-    <a href="#get-started">Get started</a> ·
-    <a href="#whats-included">What's included</a> ·
-    <a href="#contributing">Contributing</a>
-  </p>
-</div>
+# GODSX
+
+**Thoughtful data structures for Go.**
+
+Generic, dependency-free building blocks with clear APIs and practical defaults.
+
+![Gopher exploring data structures and algorithms](src/image.jpeg)
+
+![Go 1.21 or newer](https://img.shields.io/badge/Go-1.21%2B-00ADD8?logo=go&logoColor=white)
+![Standard library only](https://img.shields.io/badge/Dependencies-stdlib%20only-00A29C)
+![Apache License 2.0](https://img.shields.io/badge/License-Apache%202.0-00758D)
+
+[Get started](#get-started) · [What's included](#whats-included) · [Contributing](#contributing)
 
 ---
 
@@ -35,18 +30,18 @@ go get github.com/SeneOG/godsx
 package main
 
 import (
-	"fmt"
+    "fmt"
 
-	"github.com/SeneOG/godsx/linear"
+    "github.com/SeneOG/godsx/linear"
 )
 
 func main() {
-	var stack linear.Stack[int]
-	stack.Push(10)
-	stack.Push(20)
+    var stack linear.Stack[int]
+    stack.Push(10)
+    stack.Push(20)
 
-	value, ok := stack.Pop()
-	fmt.Println(value, ok) // 20 true
+    value, ok := stack.Pop()
+    fmt.Println(value, ok) // 20 true
 }
 ```
 
@@ -56,11 +51,11 @@ Most linear structures are ready to use at their zero value. A bounded
 ```go
 queue, err := linear.NewCircularQueue[string](8)
 if err != nil {
-	panic(err)
+    panic(err)
 }
 
 if !queue.Enqueue("job") {
-	panic("queue is full")
+    panic("queue is full")
 }
 job, ok := queue.Dequeue()
 fmt.Println(job, ok) // job true
