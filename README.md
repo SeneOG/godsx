@@ -79,6 +79,13 @@ fmt.Println(job, ok) // job true
 | [`linear`](./linear) | **Implemented · Phase 1** | Stack, queue, bounded circular queue, deque, singly linked list, doubly linked list, circular linked list |
 | Heaps, trees, hash, graphs, algorithms, and more | Planned | Not implemented yet |
 
+## Coming soon
+
+Algorithm packages are on the roadmap and will be added incrementally, with
+working implementations and tests before they are listed as available. Planned
+topics include sorting, searching, graph traversal, dynamic programming, and
+string algorithms.
+
 ### Complexity at a glance
 
 | Structure | Add | Remove | Peek | Space |
