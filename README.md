@@ -23,7 +23,18 @@ Generic, dependency-free building blocks with clear APIs and practical defaults.
 **Requirements:** Go 1.21 or newer.
 
 ```sh
+go mod init example.com/myapp
 go get github.com/SeneOG/godsx
+```
+
+Run these commands from your project directory, not from inside the GODSX
+repository. Replace `example.com/myapp` with your own module path; if your
+project already has a `go.mod`, you can skip `go mod init`.
+
+Import the implemented package in your Go code:
+
+```go
+import "github.com/SeneOG/godsx/linear"
 ```
 
 ```go
