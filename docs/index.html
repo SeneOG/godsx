@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="GODSX is a modular, generic data structures and algorithms library for Go. Explore the implemented linear structures, APIs, examples, and complexity."
+    >
+    <meta name="theme-color" content="#000000">
+    <title>GODSX — Go data structures, thoughtfully built</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23000000'/%3E%3Cpath d='M10 12h20M10 20h15M10 28h10' stroke='%2300ADD8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="GODSX documentation home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">godsx<span class="brand-period">.</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-docs">Docs</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="version-pill"><span class="status-dot"></span> Phase 1 · Go 1.21+</span>
+        <a class="top-link" href="https://github.com/SeneOG/godsx" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Open documentation menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-inner">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span class="visually-hidden">Search documentation</span>
+          <input id="docs-search" type="search" placeholder="Search docs..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <p class="search-empty" id="search-empty" hidden>No sections match your search.</p>
+
+        <nav class="side-nav">
+          <p class="nav-label">GETTING STARTED</p>
+          <a class="nav-link active" href="#overview" data-search="overview introduction godsx library"><span class="nav-icon">⌂</span> Overview</a>
+          <a class="nav-link" href="#installation" data-search="installation install go get requirements"><span class="nav-icon">↓</span> Installation</a>
+          <a class="nav-link" href="#quick-start" data-search="quick start example code stack"><span class="nav-icon">⌘</span> Quick start</a>
+
+          <p class="nav-label nav-label-spaced">LINEAR STRUCTURES <span class="nav-count">7</span></p>
+          <a class="nav-link" href="#stack" data-search="stack lifo last in first out push pop peek"><span class="nav-icon nav-bullet">·</span> Stack</a>
+          <a class="nav-link" href="#queue" data-search="queue fifo first in first out enqueue dequeue front"><span class="nav-icon nav-bullet">·</span> Queue</a>
+          <a class="nav-link" href="#circular-queue" data-search="circular queue bounded capacity full overflow"><span class="nav-icon nav-bullet">·</span> Circular queue</a>
+          <a class="nav-link" href="#deque" data-search="deque double ended queue push front back pop"><span class="nav-icon nav-bullet">·</span> Deque</a>
+          <a class="nav-link" href="#linked-list" data-search="linked list singly node push back pop front"><span class="nav-icon nav-bullet">·</span> Singly linked list</a>
+          <a class="nav-link" href="#doubly-linked-list" data-search="doubly linked list previous next remove ends"><span class="nav-icon nav-bullet">·</span> Doubly linked list</a>
+          <a class="nav-link" href="#circular-linked-list" data-search="circular linked list tail head loop cycle"><span class="nav-icon nav-bullet">·</span> Circular linked list</a>
+
+          <p class="nav-label nav-label-spaced">REFERENCE</p>
+          <a class="nav-link" href="#complexity" data-search="complexity time space performance big o table"><span class="nav-icon">▦</span> Complexity</a>
+          <a class="nav-link" href="#testing" data-search="testing benchmark fuzz test race go test"><span class="nav-icon">✓</span> Testing &amp; benchmarks</a>
+          <a class="nav-link" href="#limitations" data-search="limitations thread safe concurrency synchronization"><span class="nav-icon">!</span> Limitations</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-callout">
+            <span class="callout-spark" aria-hidden="true">✳</span>
+            <p>Small, dependable building blocks for Go.</p>
+            <a href="https://github.com/SeneOG/godsx" target="_blank" rel="noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="sidebar-meta"><span>Open source</span><span class="meta-dot">·</span><span>Apache 2.0</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main">
+      <div class="content-layout">
+        <article class="docs-content">
+          <section class="hero doc-section" id="overview" data-title="Overview">
+            <div class="hero-orb orb-one"></div>
+            <div class="hero-orb orb-two"></div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> A GO TOOLKIT, BUILT WITH INTENTION</div>
+            <h1>Data structures,<br><span>without the drama.</span></h1>
+            <p class="hero-copy">Practical, generic building blocks for Go. Clear APIs, thoughtful defaults, and no dependencies between you and the standard library.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#installation">Get started <span aria-hidden="true">→</span></a>
+              <a class="button button-secondary" href="#stack">Explore the docs <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-meta">
+              <span><span class="mini-check">✓</span> Go 1.21+</span>
+              <span><span class="mini-check">✓</span> Zero-value friendly</span>
+              <span><span class="mini-check">✓</span> No dependencies</span>
+            </div>
+            <div class="hero-code" aria-label="Go code example">
+              <div class="code-window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>main.go</span><span class="code-language">GO</span></div>
+              <pre><code><span class="code-muted">1</span>  <span class="code-keyword">var</span> stack linear.<span class="code-type">Stack</span>[<span class="code-type">int</span>]
+<span class="code-muted">2</span>  stack.<span class="code-fn">Push</span>(<span class="code-number">10</span>)
+<span class="code-muted">3</span>  stack.<span class="code-fn">Push</span>(<span class="code-number">20</span>)
+<span class="code-muted">4</span>
+<span class="code-muted">5</span>  value, ok := stack.<span class="code-fn">Pop</span>()
+<span class="code-muted">6</span>  <span class="code-comment">// 20, true</span></code></pre>
+              <div class="code-window-foot"><span><span class="pulse-dot"></span> Ready at the zero value</span><span>generic · allocation-conscious</span></div>
+            </div>
+          </section>
+
+          <section class="doc-section section-block" id="installation" data-title="Installation">
+            <div class="section-kicker">01 / GET STARTED</div>
+            <h2>Installation</h2>
+            <p>GODSX is a standard Go module. Add it to your project with <code>go get</code>, then import only the packages you use.</p>
+            <div class="code-card">
+              <div class="code-card-head"><span>Terminal</span><button class="copy-button" type="button" aria-label="Copy installation command" data-copy="go get github.com/SeneOG/godsx">Copy <span>⧉</span></button></div>
+              <pre><code>go get github.com/SeneOG/godsx</code></pre>
+            </div>
+            <div class="info-grid">
+              <div class="info-card"><span class="info-icon">⌘</span><div><strong>Go 1.21 or newer</strong><p>Uses Go generics with a stable minimum Go version.</p></div></div>
+              <div class="info-card"><span class="info-icon">◇</span><div><strong>Standard library only</strong><p>No third-party runtime dependencies to install.</p></div></div>
+            </div>
+          </section>
+
+          <section class="doc-section section-block" id="quick-start" data-title="Quick start">
+            <div class="section-kicker">02 / FIRST STEPS</div>
+            <h2>Up and running in a minute</h2>
+            <p>Most structures need no constructor. Declare a value and use it. A bounded circular queue is the exception: give it a capacity and handle the error.</p>
+            <div class="code-card">
+              <div class="code-card-head"><span>main.go</span><button class="copy-button" type="button" aria-label="Copy Go quick start example" data-copy="package main&#10;&#10;import (&#10;    &quot;fmt&quot;&#10;    &quot;github.com/SeneOG/godsx/linear&quot;&#10;)&#10;&#10;func main() {&#10;    var stack linear.Stack[int]&#10;    stack.Push(10)&#10;    stack.Push(20)&#10;&#10;    value, ok := stack.Pop()&#10;    fmt.Println(value, ok) // 20 true&#10;}">Copy <span>⧉</span></button></div>
+              <pre><code><span class="code-keyword">package</span> main
+
+<span class="code-keyword">import</span> (
+    <span class="code-string">"fmt"</span>
+    <span class="code-string">"github.com/SeneOG/godsx/linear"</span>
+)
+
+<span class="code-keyword">func</span> <span class="code-fn">main</span>() {
+    <span class="code-keyword">var</span> stack linear.<span class="code-type">Stack</span>[<span class="code-type">int</span>]
+    stack.<span class="code-fn">Push</span>(<span class="code-number">10</span>)
+    stack.<span class="code-fn">Push</span>(<span class="code-number">20</span>)
+
+    value, ok := stack.<span class="code-fn">Pop</span>()
+    fmt.<span class="code-fn">Println</span>(value, ok) <span class="code-comment">// 20 true</span>
+}</code></pre>
+            </div>
+            <div class="note"><span class="note-icon">i</span><p><strong>Empty is not an error.</strong> Removal and peek methods return <code>(value, ok)</code>. When the structure is empty, <code>ok</code> is false and the value is its type's zero value.</p></div>
+          </section>
+
+          <section class="doc-section section-block" id="stack" data-title="Stack">
+            <div class="section-kicker">03 / LINEAR STRUCTURES</div>
+            <div class="title-row"><h2>Stack</h2><span class="complexity-chip">LIFO · O(1) pop</span></div>
+            <p>A last-in, first-out collection. The last value you push is the first one you pop. Use it for undo history, depth-first traversal, or temporary state.</p>
+            <div class="api-table-wrap"><table class="api-table"><thead><tr><th>Method</th><th>What it does</th><th>Cost</th></tr></thead><tbody>
+              <tr><td><code>Push(value T)</code></td><td>Adds a value to the top.</td><td>O(1) amortized</td></tr>
+              <tr><td><code>Pop() (T, bool)</code></td><td>Removes and returns the top value.</td><td>O(1)</td></tr>
+              <tr><td><code>Peek() (T, bool)</code></td><td>Reads the top without removing it.</td><td>O(1)</td></tr>
+              <tr><td><code>Len() int</code> · <code>Empty() bool</code></td><td>Returns size or whether it is empty.</td><td>O(1)</td></tr>
+              <tr><td><code>Clear()</code></td><td>Removes all values and clears references.</td><td>O(n)</td></tr>
+            </tbody></table></div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Stack API</span><button class="copy-button" type="button" aria-label="Copy stack example" data-copy="var s linear.Stack[string]&#10;s.Push(&quot;first&quot;)&#10;s.Push(&quot;last&quot;)&#10;&#10;top, ok := s.Peek() // &quot;last&quot;, true&#10;value, ok := s.Pop() // &quot;last&quot;, true">Copy <span>⧉</span></button></div>
+              <pre><code><span class="code-keyword">var</span> s linear.<span class="code-type">Stack</span>[<span class="code-type">string</span>]
+s.<span class="code-fn">Push</span>(<span class="code-string">"first"</span>)
+s.<span class="code-fn">Push</span>(<span class="code-string">"last"</span>)
+
+top, ok := s.<span class="code-fn">Peek</span>() <span class="code-comment">// "last", true</span>
+value, ok := s.<span class="code-fn">Pop</span>() <span class="code-comment">// "last", true</span></code></pre>
+            </div>
+            <div class="detail-strip"><span><b>How it works</b> Growable slice</span><span><b>Space</b> O(n)</span><span><b>Limitation</b> Not thread-safe</span></div>
+          </section>
+
+          <section class="doc-section section-block" id="queue" data-title="Queue">
+            <div class="title-row"><h2>Queue</h2><span class="complexity-chip">FIFO · O(1) amortized</span></div>
+            <p>A first-in, first-out collection. Values leave in the order they arrive. A slice-backed queue reuses storage and periodically compacts its consumed prefix.</p>
+            <div class="api-table-wrap"><table class="api-table"><thead><tr><th>Method</th><th>What it does</th><th>Cost</th></tr></thead><tbody>
+              <tr><td><code>Enqueue(value T)</code></td><td>Adds a value to the back.</td><td>O(1) amortized</td></tr>
+              <tr><td><code>Dequeue() (T, bool)</code></td><td>Removes and returns the front value.</td><td>O(1) amortized</td></tr>
+              <tr><td><code>Front() (T, bool)</code></td><td>Reads the front without removing it.</td><td>O(1)</td></tr>
+              <tr><td><code>Len() int</code> · <code>Empty() bool</code></td><td>Returns size or whether it is empty.</td><td>O(1)</td></tr>
+              <tr><td><code>Clear()</code></td><td>Removes all values and clears references.</td><td>O(n)</td></tr>
+            </tbody></table></div>
+            <div class="code-card">
+              <div class="code-card-head"><span>Queue API</span><button class="copy-button" type="button" aria-label="Copy queue example" data-copy="var q linear.Queue[string]&#10;q.Enqueue(&quot;first&quot;)&#10;q.Enqueue(&quot;second&quot;)&#10;&#10;job, ok := q.Dequeue() // &quot;first&quot;, true">Copy <span>⧉</span></button></div>
+              <pre><code><span class="code-keyword">var</span> q linear.<span class="code-type">Queue</span>[<span class="code-type">string</span>]
+q.<span class="code-fn">Enqueue</span>(<span class="code-string">"first"</span>)
+q.<span class="code-fn">Enqueue</span>(<span class="code-string">"second"</span>)
+
+job, ok := q.<span class="code-fn">Dequeue</span>() <span class="code-comment">// "first", true</span></code></pre>
+            </div>
+            <div class="note"><span class="note-icon">i</span><p>Dequeued slots are reset to the element type's zero value so references in consumed entries do not stay live.</p></div>
+          </section>
+
+          <section class="doc-section section-block" id="circular-queue" data-title="Circular queue">
+            <div class="title-row"><h2>Circular queue</h2><span class="complexity-chip">Bounded · O(1)</span></div>
+            <p>A fixed-capacity FIFO queue backed by a ring buffer. It never grows; <code>Enqueue</code> reports a full queue with <code>false</code>. Useful when memory usage must stay predictable.</p>
+            <div class="code-card">
+              <div class="code-card-head"><span>Creating a bounded queue</span><button class="copy-button" type="button" aria-label="Copy circular queue example" data-copy="q, err := linear.NewCircularQueue[int](128)&#10;if err != nil {&#10;    return err&#10;}&#10;if !q.Enqueue(42) {&#10;    // queue is full&#10;}&#10;value, ok := q.Dequeue()">Copy <span>⧉</span></button></div>
+              <pre><code>q, err := linear.<span class="code-fn">NewCircularQueue</span>[<span class="code-type">int</span>](<span class="code-number">128</span>)
+<span class="code-keyword">if</span> err != <span class="code-keyword">nil</span> {
+    <span class="code-keyword">return</span> err
+}
+<span class="code-keyword">if</span> !q.<span class="code-fn">Enqueue</span>(<span class="code-number">42</span>) {
+    <span class="code-comment">// queue is full</span>
+}
+value, ok := q.<span class="code-fn">Dequeue</span>()</code></pre>
+            </div>
+            <div class="api-table-wrap"><table class="api-table"><thead><tr><th>Method</th><th>What it does</th><th>Cost</th></tr></thead><tbody>
+              <tr><td><code>NewCircularQueue[T](capacity int)</code></td><td>Creates a queue; non-positive capacity returns <code>ErrInvalidCapacity</code>.</td><td>O(capacity) space</td></tr>
+              <tr><td><code>Enqueue(value T) bool</code></td><td>Adds if there is room; false when full.</td><td>O(1)</td></tr>
+              <tr><td><code>Dequeue() (T, bool)</code></td><td>Removes the front item; false when empty.</td><td>O(1)</td></tr>
+              <tr><td><code>Front() (T, bool)</code></td><td>Reads the front item without removing it.</td><td>O(1)</td></tr>
+              <tr><td><code>Len()</code> · <code>Capacity()</code> · <code>Empty()</code> · <code>Full()</code></td><td>Reports current size, maximum size, and state.</td><td>O(1)</td></tr>
+            </tbody></table></div>
+            <div class="note note-warning"><span class="note-icon">!</span><p>The zero value has capacity zero and rejects enqueues. Use the constructor and handle <code>ErrInvalidCapacity</code>.</p></div>
+          </section>
+
+          <section class="doc-section section-block" id="deque" data-title="Deque">
+            <div class="title-row"><h2>Deque</h2><span class="complexity-chip">Double-ended · O(1) amortized</span></div>
+            <p>A double-ended queue lets you add and remove at both ends. Its growable ring buffer gives amortized constant-time end operations without per-element node allocations.</p>
+            <div class="api-table-wrap"><table class="api-table"><thead><tr><th>Method</th><th>What it does</th><th>Cost</th></tr></thead><tbody>
+              <tr><td><code>PushFront(value T)</code> · <code>PushBack(value T)</code></td><td>Adds at either end.</td><td>O(1) amortized</td></tr>
+              <tr><td><code>PopFront() (T, bool)</code> · <code>PopBack() (T, bool)</code></td><td>Removes and returns from either end.</td><td>O(1)</td></tr>
+              <tr><td><code>Front() (T, bool)</code> · <code>Back() (T, bool)</code></td><td>Reads either end without removing it.</td><td>O(1)</td></tr>
+              <tr><td><code>Len() int</code> · <code>Empty() bool</code> · <code>Clear()</code></td><td>Reports size, state, or removes all elements.</td><td>O(1) / O(n)</td></tr>
+            </tbody></table></div>
+            <div class="code-card"><div class="code-card-head"><span>Deque API</span><button class="copy-button" type="button" aria-label="Copy deque example" data-copy="var d linear.Deque[int]&#10;d.PushFront(2)&#10;d.PushBack(3)&#10;first, _ := d.PopFront() // 2&#10;last, _ := d.PopBack()   // 3">Copy <span>⧉</span></button></div>
+              <pre><code><span class="code-keyword">var</span> d linear.<span class="code-type">Deque</span>[<span class="code-type">int</span>]
+d.<span class="code-fn">PushFront</span>(<span class="code-number">2</span>)
+d.<span class="code-fn">PushBack</span>(<span class="code-number">3</span>)
+first, _ := d.<span class="code-fn">PopFront</span>() <span class="code-comment">// 2</span>
+last, _ := d.<span class="code-fn">PopBack</span>()   <span class="code-comment">// 3</span></code></pre>
+            </div>
+          </section>
+
+          <section class="doc-section section-block" id="linked-list" data-title="Singly linked list">
+            <div class="title-row"><h2>Singly linked list</h2><span class="complexity-chip">One-way links</span></div>
+            <p>A chain of nodes, each pointing to the next. Push and pop at the front or push at the back are O(1). Choose it when you need end operations and don't need random access.</p>
+            <div class="api-table-wrap"><table class="api-table"><thead><tr><th>Method</th><th>What it does</th><th>Cost</th></tr></thead><tbody>
+              <tr><td><code>PushFront(value T)</code> · <code>PushBack(value T)</code></td><td>Adds to either end.</td><td>O(1)</td></tr>
+              <tr><td><code>PopFront() (T, bool)</code></td><td>Removes from the front.</td><td>O(1)</td></tr>
+              <tr><td><code>PopBack() (T, bool)</code></td><td>Removes from the back by walking to its predecessor.</td><td>O(n)</td></tr>
+              <tr><td><code>Front() (T, bool)</code> · <code>Back() (T, bool)</code></td><td>Reads either end.</td><td>O(1)</td></tr>
+              <tr><td><code>Len()</code> · <code>Empty()</code> · <code>Clear()</code></td><td>Reports size/state or releases nodes.</td><td>O(1) / O(n)</td></tr>
+            </tbody></table></div>
+            <div class="note"><span class="note-icon">i</span><p>Nodes are private and this initial API exposes end operations only; there is no indexing, search, or iterator yet. Each inserted element requires a node allocation.</p></div>
+          </section>
+
+          <section class="doc-section section-block" id="doubly-linked-list" data-title="Doubly linked list">
+            <div class="title-row"><h2>Doubly linked list</h2><span class="complexity-chip">Two-way links</span></div>
+            <p>Each node points both forward and backward. This uses more memory per element than a singly linked list, but supports constant-time removal from either end.</p>
+            <div class="api-table-wrap"><table class="api-table"><thead><tr><th>Method</th><th>What it does</th><th>Cost</th></tr></thead><tbody>
+              <tr><td><code>PushFront(value T)</code> · <code>PushBack(value T)</code></td><td>Adds to either end.</td><td>O(1)</td></tr>
+              <tr><td><code>PopFront() (T, bool)</code> · <code>PopBack() (T, bool)</code></td><td>Removes from either end.</td><td>O(1)</td></tr>
+              <tr><td><code>Front() (T, bool)</code> · <code>Back() (T, bool)</code></td><td>Reads either end.</td><td>O(1)</td></tr>
+              <tr><td><code>Len()</code> · <code>Empty()</code> · <code>Clear()</code></td><td>Reports size/state or releases nodes.</td><td>O(1) / O(n)</td></tr>
+            </tbody></table></div>
+            <div class="detail-strip"><span><b>Time</b> O(1) end operations</span><span><b>Space</b> O(n)</span><span><b>Trade-off</b> Extra link per node</span></div>
+          </section>
+
+          <section class="doc-section section-block" id="circular-linked-list" data-title="Circular linked list">
+            <div class="title-row"><h2>Circular linked list</h2><span class="complexity-chip">Tail links to head</span></div>
+            <p>A singly linked list whose last node points back to its first. The list stores its tail, so adding at either end and removing from the front are O(1).</p>
+            <div class="api-table-wrap"><table class="api-table"><thead><tr><th>Method</th><th>What it does</th><th>Cost</th></tr></thead><tbody>
+              <tr><td><code>PushFront(value T)</code> · <code>PushBack(value T)</code></td><td>Adds to either end.</td><td>O(1)</td></tr>
+              <tr><td><code>PopFront() (T, bool)</code></td><td>Removes the front and preserves the circular link.</td><td>O(1)</td></tr>
+              <tr><td><code>PopBack() (T, bool)</code></td><td>Walks to the predecessor of the tail.</td><td>O(n)</td></tr>
+              <tr><td><code>Front() (T, bool)</code> · <code>Back() (T, bool)</code></td><td>Reads either end.</td><td>O(1)</td></tr>
+              <tr><td><code>Len()</code> · <code>Empty()</code> · <code>Clear()</code></td><td>Reports size/state; Clear breaks the cycle.</td><td>O(1) / O(n)</td></tr>
+            </tbody></table></div>
+            <div class="note note-warning"><span class="note-icon">!</span><p>The structure forms a cycle internally. Its public API intentionally does not expose a traversal method that could loop without an explicit stop condition.</p></div>
+          </section>
+
+          <section class="doc-section section-block" id="complexity" data-title="Complexity">
+            <div class="section-kicker">04 / REFERENCE</div>
+            <h2>Complexity at a glance</h2>
+            <p>Costs below describe end operations. Dynamic arrays occasionally grow and copy; those operations are amortized over many calls.</p>
+            <div class="api-table-wrap"><table class="api-table complexity-table"><thead><tr><th>Structure</th><th>Add</th><th>Remove</th><th>Peek</th><th>Space</th></tr></thead><tbody>
+              <tr><td>Stack</td><td>O(1)*</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+              <tr><td>Queue</td><td>O(1)*</td><td>O(1)*</td><td>O(1)</td><td>O(n)</td></tr>
+              <tr><td>Circular queue</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(capacity)</td></tr>
+              <tr><td>Deque</td><td>O(1)*</td><td>O(1)*</td><td>O(1)</td><td>O(n)</td></tr>
+              <tr><td>Singly linked list</td><td>O(1) ends</td><td>O(1) front · O(n) back</td><td>O(1)</td><td>O(n)</td></tr>
+              <tr><td>Doubly linked list</td><td>O(1) ends</td><td>O(1) ends</td><td>O(1)</td><td>O(n)</td></tr>
+              <tr><td>Circular linked list</td><td>O(1) ends</td><td>O(1) front · O(n) back</td><td>O(1)</td><td>O(n)</td></tr>
+            </tbody></table></div>
+            <p class="table-caption"><span class="code-green">*</span> Amortized cost. For linked structures, insertion allocates a node per value; array-backed structures may allocate while growing.</p>
+          </section>
+
+          <section class="doc-section section-block" id="testing" data-title="Testing & benchmarks">
+            <div class="section-kicker">05 / QUALITY</div>
+            <h2>Test it. Measure it.</h2>
+            <p>Run the checks from the repository root. The package includes normal and edge-case tests, a fuzz target for circular queue operations, and allocation-reporting benchmarks.</p>
+            <div class="code-card"><div class="code-card-head"><span>Terminal · repository root</span><button class="copy-button" type="button" aria-label="Copy test commands" data-copy="go test ./...&#10;go vet ./...&#10;go test -race ./...&#10;go test -bench . -benchmem ./...&#10;go test ./linear -fuzz FuzzCircularQueue -fuzztime 5s">Copy <span>⧉</span></button></div>
+              <pre><code><span class="code-comment"># Tests and static analysis</span>
+go test ./...
+go vet ./...
+go test -race ./...
+
+<span class="code-comment"># Benchmarks with allocation stats</span>
+go test -bench . -benchmem ./...
+
+<span class="code-comment"># Fuzz circular queue operations</span>
+go test ./linear -fuzz FuzzCircularQueue -fuzztime 5s</code></pre>
+            </div>
+            <div class="note"><span class="note-icon">i</span><p>Benchmarks vary by Go version and hardware. Compare runs on the same machine and toolchain; the linked-list benchmarks allocate one node per inserted element.</p></div>
+          </section>
+
+          <section class="doc-section section-block" id="limitations" data-title="Limitations">
+            <div class="section-kicker">06 / BEFORE YOU SHIP</div>
+            <h2>Know the trade-offs</h2>
+            <div class="limits-list">
+              <div><span class="limit-index">01</span><div><strong>Not safe for concurrent use</strong><p>Structures do not synchronize internally. Protect shared access with a mutex or keep each instance within one goroutine.</p></div></div>
+              <div><span class="limit-index">02</span><div><strong>Only the linear package is implemented</strong><p>More packages are planned, but no tree, graph, heap, hash, or algorithm implementations are currently included.</p></div></div>
+              <div><span class="limit-index">03</span><div><strong>Linked lists are end-oriented</strong><p>There is no indexed access or public traversal API yet. Prefer slices when random access is important.</p></div></div>
+              <div><span class="limit-index">04</span><div><strong>Bounded queues do not overwrite</strong><p>A full CircularQueue returns false from Enqueue rather than dropping or replacing an existing value.</p></div></div>
+            </div>
+          </section>
+
+          <footer class="docs-footer">
+            <a class="brand footer-brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">godsx<span class="brand-period">.</span></span></a>
+            <span>Made for Go, one useful structure at a time.</span>
+            <a href="https://github.com/SeneOG/godsx" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </footer>
+        </article>
+
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-title">ON THIS PAGE</p>
+          <a class="toc-link active" href="#overview">Overview</a>
+          <a class="toc-link" href="#installation">Installation</a>
+          <a class="toc-link" href="#quick-start">Quick start</a>
+          <div class="toc-rule"></div>
+          <a class="toc-link" href="#stack">Stack</a>
+          <a class="toc-link" href="#queue">Queue</a>
+          <a class="toc-link" href="#circular-queue">Circular queue</a>
+          <a class="toc-link" href="#deque">Deque</a>
+          <a class="toc-link" href="#linked-list">Singly linked list</a>
+          <a class="toc-link" href="#doubly-linked-list">Doubly linked list</a>
+          <a class="toc-link" href="#circular-linked-list">Circular linked list</a>
+          <div class="toc-rule"></div>
+          <a class="toc-link" href="#complexity">Complexity</a>
+          <a class="toc-link" href="#testing">Testing &amp; benchmarks</a>
+          <a class="toc-link" href="#limitations">Limitations</a>
+          <div class="toc-card"><span class="toc-card-icon">⌘</span><p>Have an idea or found an issue?</p><a href="https://github.com/SeneOG/godsx/issues" target="_blank" rel="noreferrer">Open a discussion ↗</a></div>
+        </aside>
+      </div>
+    </main>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
