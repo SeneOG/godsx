@@ -10,7 +10,7 @@ Generic, dependency-free building blocks with clear APIs and practical defaults.
 ![Standard library only](https://img.shields.io/badge/Dependencies-stdlib%20only-00A29C)
 ![Apache License 2.0](https://img.shields.io/badge/License-Apache%202.0-00758D)
 
-[Get started](#get-started) · [What's included](#whats-included) · [Contributing](#contributing)
+[Get started](#get-started) · [What's included](#whats-included) · [Documentation](https://seneog.github.io/godsx-doc/) · [Contributing](#contributing)
 
 ---
 
