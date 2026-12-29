@@ -1,30 +1,36 @@
-# GODSX
+<div align="center">
+  <h1>GODSX</h1>
+  <p><strong>Thoughtful data structures for Go.</strong></p>
+  <p>Generic, dependency-free building blocks with clear APIs and practical defaults.</p>
+  <p>
+    <img src="src/image.jpeg" alt="Gopher exploring data structures and algorithms" width="900">
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Go-1.21%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.21 or newer">
+    <img src="https://img.shields.io/badge/Dependencies-stdlib%20only-00A29C" alt="Standard library only">
+    <img src="https://img.shields.io/badge/License-Apache%202.0-00758D" alt="Apache License 2.0">
+  </p>
+  <p>
+    <a href="#get-started">Get started</a> ·
+    <a href="#whats-included">What's included</a> ·
+    <a href="#documentation">Documentation</a> ·
+    <a href="#contributing">Contributing</a>
+  </p>
+</div>
 
-![GODSX data structures and algorithms illustration](src/image.jpeg)
+---
 
-GODSX is a modular, generic data structures and algorithms library for Go. It
-is being developed incrementally; only the completed packages listed below are
-advertised as implemented.
+> **Early development:** GODSX is being built in phases. The `linear` package
+> is implemented today; planned packages listed in the project roadmap are not
+> yet available.
 
-## Requirements and installation
+## Get started
 
-- Go 1.21 or newer
+**Requirements:** Go 1.21 or newer.
 
 ```sh
 go get github.com/SeneOG/godsx
 ```
-
-## Package status
-
-| Package | Status | Contents |
-| --- | --- | --- |
-| [`linear`](./linear) | Phase 1 | Stack, queue, bounded circular queue, deque, singly linked list, doubly linked list, and circular linked list |
-
-Future package areas include heaps, trees, hash structures, graphs, sorting,
-searching, dynamic programming, strings, mathematics, and utilities. They are
-not yet part of the public API.
-
-## Quick start
 
 ```go
 package main
@@ -45,31 +51,32 @@ func main() {
 }
 ```
 
-Most linear structures are usable at their zero value. A bounded circular
-queue needs an explicit positive capacity:
+Most linear structures are ready to use at their zero value. A bounded
+`CircularQueue` is created with an explicit positive capacity:
 
 ```go
 queue, err := linear.NewCircularQueue[string](8)
 if err != nil {
 	panic(err)
 }
+
 if !queue.Enqueue("job") {
 	panic("queue is full")
 }
 job, ok := queue.Dequeue()
-fmt.Println(job, ok)
+fmt.Println(job, ok) // job true
 ```
 
-See the [`linear` package documentation](https://pkg.go.dev/github.com/SeneOG/godsx/linear)
-for the complete API and runnable examples.
+## What's included
 
-The static, framework-free project documentation site is in [`docs/`](./docs).
-To preview it locally from the repository root, run `python -m http.server 8000`
-and open [http://localhost:8000/docs/](http://localhost:8000/docs/).
+| Package | Status | Data structures |
+| --- | --- | --- |
+| [`linear`](./linear) | **Implemented · Phase 1** | Stack, queue, bounded circular queue, deque, singly linked list, doubly linked list, circular linked list |
+| Heaps, trees, hash, graphs, algorithms, and more | Planned | Not implemented yet |
 
-## Complexity
+### Complexity at a glance
 
-| Structure | Push/add | Pop/remove | Peek/front/back | Space |
+| Structure | Add | Remove | Peek | Space |
 | --- | --- | --- | --- | --- |
 | Stack | O(1) amortized | O(1) | O(1) | O(n) |
 | Queue | O(1) amortized | O(1) amortized | O(1) | O(n) |
@@ -79,19 +86,46 @@ and open [http://localhost:8000/docs/](http://localhost:8000/docs/).
 | Doubly linked list | O(1) at either end | O(1) at either end | O(1) | O(n) |
 | Circular linked list | O(1) at either end | O(1) front, O(n) back | O(1) | O(n) |
 
+Array-backed structures may allocate while growing. Linked lists allocate one
+node per inserted element.
+
+## Documentation
+
+The **[GODSX documentation site](./docs/)** includes API details, examples,
+complexities, and trade-offs for every implemented linear structure.
+
+Preview it locally from the repository root:
+
+```sh
+python -m http.server 8000
+```
+
+Then open [http://localhost:8000/docs/](http://localhost:8000/docs/).
+
 ## Development
+
+Run the test suite, static analysis, and race detector:
 
 ```sh
 go test ./...
 go vet ./...
 go test -race ./...
+```
+
+Measure performance and allocations:
+
+```sh
 go test -bench . -benchmem ./...
 ```
 
-Use `make test`, `make vet`, `make race`, `make bench`, or `make check` for
-the equivalent project commands. Contributions and local development
-guidelines are in [CONTRIBUTING.md](./CONTRIBUTING.md).
+Or run the project checks with `make check`; `make bench` runs the benchmarks.
+
+## Contributing
+
+Contributions are welcome. Read the [contribution guidelines](./CONTRIBUTING.md)
+before opening a pull request. Please keep changes focused and include tests
+and documentation for new behavior.
 
 ## License
 
-GODSX is distributed under the Apache License 2.0; see [LICENSE](./LICENSE).
+GODSX is available under the [Apache License 2.0](./LICENSE).
